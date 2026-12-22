@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Pru Life Sales Nav Co-Pilot",
+  "version": "1.0.0",
+  "description": "Qualify bank experience and 4-year degree candidates on LinkedIn Sales Navigator, draft personalized messages, and sync leads to Google Sheets.",
+  "permissions": ["sidePanel", "storage", "activeTab", "tabs"],
+  "host_permissions": [
+    "https://www.linkedin.com/sales/*",
+    "https://script.google.com/*",
+    "https://script.googleusercontent.com/*"
+  ],
+  "action": {
+    "default_title": "Open Pru Life Sales Nav Co-Pilot"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/sales/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

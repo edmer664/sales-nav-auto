@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pru Life Sales Nav Co-Pilot</title>
+    <link rel="stylesheet" href="./src/sidepanel/styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="app-header">
+        <div class="header-main">
+          <h1 class="app-title">Pru Life Recruiting Co-Pilot</h1>
+          <div class="header-actions">
+            <button id="btn-rescan" class="btn btn-secondary btn-sm" type="button">Scan Page</button>
+            <button id="btn-sync-pull" class="btn btn-secondary btn-sm" type="button">Sync Sheet</button>
+          </div>
+        </div>
+        <div id="quota-bar" class="quota-strip"></div>
+        <nav class="tab-nav" aria-label="Main sections">
+          <button class="tab-btn is-active" data-tab="lead" type="button">Current Lead</button>
+          <button class="tab-btn" data-tab="followups" type="button">Follow-Ups <span id="followup-count" class="tab-count">0</span></button>
+          <button class="tab-btn" data-tab="presets" type="button">Search</button>
+          <button class="tab-btn" data-tab="settings" type="button">Settings</button>
+        </nav>
+      </header>
+
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+      <main class="app-content">
+        <section id="tab-lead" class="tab-panel is-active"></section>
+        <section id="tab-followups" class="tab-panel" hidden></section>
+        <section id="tab-presets" class="tab-panel" hidden></section>
+        <section id="tab-settings" class="tab-panel" hidden></section>
+      </main>
+    </div>
+    <script type="module" src="./src/sidepanel/index.ts"></script>
+  </body>
+</html>
